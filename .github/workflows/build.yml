@@ -21,10 +21,11 @@ jobs:
     - name: Build with Buildozer
       run: |
         export PATH=$PATH:$HOME/.local/bin
-        buildozer android debug
+        # Команда yes | автоматически соглашается на все лицензии
+        yes | buildozer android debug
         
     - name: Upload APK
       uses: actions/upload-artifact@v4
       with:
         name: lunearlocker-apk
-        path: bin/*.apk
+        path: bin/*.apkk
